@@ -5,7 +5,7 @@ services:
     plan: free
     healthCheckPath: /api/v1/health
     buildCommand: >-
-      npm install &&
+      npm install --include=dev &&
       npm run build --workspace=packages/shared-types &&
       npm run build --workspace=packages/validation &&
       npm run build --workspace=packages/api-client &&
@@ -48,7 +48,7 @@ services:
     plan: free
     healthCheckPath: /en
     buildCommand: >-
-      npm install &&
+      npm install --include=dev &&
       npm run build --workspace=packages/shared-types &&
       npm run build --workspace=packages/validation &&
       npm run build --workspace=packages/api-client &&
