@@ -29,22 +29,35 @@ async function proxyRequest(
     init.body = await request.arrayBuffer();
   }
 
-  const upstream = await fetch(targetUrl, init);
-  const responseHeaders = new Headers();
-  const contentType = upstream.headers.get('content-type');
-  if (contentType) {
-    responseHeaders.set('content-type', contentType);
-  }
-  const cacheControl = upstream.headers.get('cache-control');
-  if (cacheControl) {
-    responseHeaders.set('cache-control', cacheControl);
-  }
+  try {
+    const upstream = await fetch(targetUrl, init);
+    const responseHeaders = new Headers();
+    const contentType = upstream.headers.get('content-type');
+    if (contentType) {
+      responseHeaders.set('content-type', contentType);
+    }
+    const cacheControl = upstream.headers.get('cache-control');
+    if (cacheControl) {
+      responseHeaders.set('cache-control', cacheControl);
+    }
 
-  return new Response(upstream.body, {
-    status: upstream.status,
-    statusText: upstream.statusText,
-    headers: responseHeaders,
-  });
+    return new Response(upstream.body, {
+      status: upstream.status,
+      statusText: upstream.statusText,
+      headers: responseHeaders,
+    });
+  } catch (err) {
+    return Response.json(
+      {
+        success: false,
+        error: {
+          code: 'UPSTREAM_UNREACHABLE',
+          message: err instanceof Error ? err.message : 'Failed to reach upstream API',
+        },
+      },
+      { status: 502 },
+    );
+  }
 }
 
 export async function GET(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {

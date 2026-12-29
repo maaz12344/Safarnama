@@ -17,10 +17,7 @@ services:
       - key: LOG_LEVEL
         value: info
       - key: CORS_ORIGIN
-        fromService:
-          type: web
-          name: safarnama-web
-          property: host
+        value: https://safarnama-web-i86k.onrender.com
       - key: DATABASE_URL
         sync: false
       - key: MAP_PROVIDER
@@ -64,7 +61,4 @@ services:
       - key: NEXT_PUBLIC_DEFAULT_LOCALE
         value: en
       - key: INTERNAL_API_URL
-        fromService:
-          type: web
-          name: safarnama-api
-          property: host
+        value: https://safarnama-api-18n9.onrender.com
