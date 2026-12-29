@@ -1,0 +1,6 @@
+{
+  "name": "Safarnama",
+  "description": "Bilingual (English and Hindi) India tourism discovery, 28 states & 8 union territories guide, day-wise trip planner, budget estimator, AI travel assistant, 360 virtual explorer, and heritage AR visualizer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

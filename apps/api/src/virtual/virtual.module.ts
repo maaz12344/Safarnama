@@ -1,0 +1,10 @@
+import { Module } from '@nestjs/common';
+import { VirtualController } from './virtual.controller.js';
+import { VirtualService } from './virtual.service.js';
+
+@Module({
+  controllers: [VirtualController],
+  providers: [VirtualService],
+  exports: [VirtualService],
+})
+export class VirtualModule {}
