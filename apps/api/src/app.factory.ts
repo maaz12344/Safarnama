@@ -81,8 +81,10 @@ export async function createNestApp(): Promise<NestFastifyApplication> {
     .addTag('CMS')
     .build();
 
-  const openApiDoc = SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api/docs', app, openApiDoc);
+  if (env.NODE_ENV !== 'production') {
+    const openApiDoc = SwaggerModule.createDocument(app, swaggerConfig);
+    SwaggerModule.setup('api/docs', app, openApiDoc);
+  }
 
   return app;
 }
