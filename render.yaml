@@ -1,0 +1,78 @@
+databases:
+  - name: safarnama-db
+    databaseName: safarnama
+    user: safarnama
+    plan: free
+
+services:
+  - type: web
+    name: safarnama-api
+    runtime: node
+    plan: free
+    healthCheckPath: /api/v1/health
+    buildCommand: >-
+      npm install &&
+      npm run build --workspace=packages/shared-types &&
+      npm run build --workspace=packages/validation &&
+      npm run build --workspace=packages/api-client &&
+      npm run build --workspace=apps/api
+    startCommand: npm run db:migrate && npm run db:seed && API_PORT=$PORT npm run start --workspace=apps/api
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: LOG_LEVEL
+        value: info
+      - key: CORS_ORIGIN
+        fromService:
+          type: web
+          name: safarnama-web
+          property: url
+      - key: DATABASE_URL
+        fromDatabase:
+          name: safarnama-db
+          property: connectionString
+      - key: MAP_PROVIDER
+        value: maplibre-osm
+      - key: MAP_STYLE_URL
+        value: https://tiles.openfreemap.org/styles/liberty
+      - key: ROUTING_PROVIDER
+        value: none
+      - key: ROUTING_API_KEY
+        value: ""
+      - key: STORAGE_PROVIDER
+        value: none
+      - key: STORAGE_BUCKET
+        value: safarnama-media
+      - key: AI_PROVIDER
+        value: gemini
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: CMS_API_TOKEN
+        generateValue: true
+
+  - type: web
+    name: safarnama-web
+    runtime: node
+    plan: free
+    healthCheckPath: /en
+    buildCommand: >-
+      npm install &&
+      npm run build --workspace=packages/shared-types &&
+      npm run build --workspace=packages/validation &&
+      npm run build --workspace=packages/api-client &&
+      npm run build --workspace=apps/web
+    startCommand: npx --workspace=apps/web next start -p $PORT -H 0.0.0.0
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NEXT_PUBLIC_APP_NAME
+        value: Safarnama
+      - key: NEXT_PUBLIC_API_BASE_URL
+        value: /api/v1
+      - key: NEXT_PUBLIC_DEFAULT_LOCALE
+        value: en
+      - key: INTERNAL_API_URL
+        fromService:
+          type: web
+          name: safarnama-api
+          property: url
