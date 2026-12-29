@@ -1,5 +1,5 @@
 import { SafarnamaApiClient } from '@safarnama/api-client';
-import { getPublicEnv } from './env';
+import { getInternalApiUrl, getPublicEnv } from './env';
 
 export function createBrowserApiClient(): SafarnamaApiClient {
   const env = getPublicEnv();
@@ -9,8 +9,7 @@ export function createBrowserApiClient(): SafarnamaApiClient {
 }
 
 export function createServerApiClient(): SafarnamaApiClient {
-  const base = process.env.INTERNAL_API_URL || 'http://127.0.0.1:4000';
   return new SafarnamaApiClient({
-    baseUrl: `${base.replace(/\/$/, '')}/api/v1`,
+    baseUrl: `${getInternalApiUrl()}/api/v1`,
   });
 }

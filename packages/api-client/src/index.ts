@@ -48,7 +48,7 @@ export class SafarnamaApiClient {
 
   constructor(options: ApiClientOptions) {
     this.baseUrl = options.baseUrl.replace(/\/$/, '');
-    this.fetchImpl = options.fetchImpl ?? fetch;
+    this.fetchImpl = options.fetchImpl ?? ((...args) => fetch(...args));
   }
 
   async getHealth(): Promise<ApiResponse<HealthPayload>> {

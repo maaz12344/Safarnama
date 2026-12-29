@@ -12,6 +12,7 @@ import { SafeEditorialImage } from '@/components/editorial/SafeEditorialImage';
 import { VisualDiscoveryAtlas } from '@/components/editorial/VisualDiscoveryAtlas';
 import { Container } from '@/components/ui/Container';
 import { createServerApiClient } from '@/lib/api';
+import { getInternalApiUrl } from '@/lib/env';
 import { resolveLocale, WEB_COPY } from '@/lib/i18n';
 
 export const dynamic = 'force-dynamic';
@@ -80,7 +81,7 @@ async function fetchHomeData(locale: Locale) {
     api.getDestinations({ locale, limit: 20 }),
     api.getStates({ limit: 50 }),
     api.getCategories(),
-    fetch(`${(process.env.INTERNAL_API_URL || 'http://127.0.0.1:4000').replace(/\/$/, '')}/api/v1/regions`, {
+    fetch(`${getInternalApiUrl()}/api/v1/regions`, {
       cache: 'no-store',
     }).then((r) => r.json()),
   ]);

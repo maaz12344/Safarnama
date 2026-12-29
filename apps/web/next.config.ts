@@ -11,10 +11,6 @@ const nextConfig: NextConfig = {
         : `https://${rawApiUrl}`;
     return [
       {
-        source: '/api/v1/:path*',
-        destination: `${internalApiUrl}/api/v1/:path*`,
-      },
-      {
         source: '/api/docs',
         destination: `${internalApiUrl}/api/docs`,
       },
