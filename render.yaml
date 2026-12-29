@@ -1,9 +1,3 @@
-databases:
-  - name: safarnama-db
-    databaseName: safarnama
-    user: safarnama
-    plan: free
-
 services:
   - type: web
     name: safarnama-api
@@ -28,9 +22,7 @@ services:
           name: safarnama-web
           property: host
       - key: DATABASE_URL
-        fromDatabase:
-          name: safarnama-db
-          property: connectionString
+        sync: false
       - key: MAP_PROVIDER
         value: maplibre-osm
       - key: MAP_STYLE_URL
