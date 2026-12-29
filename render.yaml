@@ -26,7 +26,7 @@ services:
         fromService:
           type: web
           name: safarnama-web
-          property: url
+          property: host
       - key: DATABASE_URL
         fromDatabase:
           name: safarnama-db
@@ -75,4 +75,4 @@ services:
         fromService:
           type: web
           name: safarnama-api
-          property: url
+          property: host

@@ -47,7 +47,10 @@ export async function createNestApp(): Promise<NestFastifyApplication> {
   });
 
   await app.register(cors, {
-    origin: env.CORS_ORIGIN.split(',').map((item) => item.trim()),
+    origin: env.CORS_ORIGIN.split(',')
+      .map((item) => item.trim())
+      .filter(Boolean)
+      .map((item) => (item.startsWith('http://') || item.startsWith('https://') ? item : `https://${item}`)),
     credentials: false,
   });
 

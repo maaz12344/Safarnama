@@ -19,10 +19,16 @@ const ServerEnvSchema = PublicEnvSchema.extend({
 });
 
 export function getServerEnv() {
+  const rawInternalUrl = process.env.INTERNAL_API_URL;
+  const normalizedInternalUrl =
+    rawInternalUrl && !rawInternalUrl.startsWith('http://') && !rawInternalUrl.startsWith('https://')
+      ? `https://${rawInternalUrl}`
+      : rawInternalUrl;
+
   return ServerEnvSchema.parse({
     NEXT_PUBLIC_APP_NAME: process.env.NEXT_PUBLIC_APP_NAME,
     NEXT_PUBLIC_API_BASE_URL: process.env.NEXT_PUBLIC_API_BASE_URL,
     NEXT_PUBLIC_DEFAULT_LOCALE: process.env.NEXT_PUBLIC_DEFAULT_LOCALE,
-    INTERNAL_API_URL: process.env.INTERNAL_API_URL,
+    INTERNAL_API_URL: normalizedInternalUrl,
   });
 }
